@@ -9,6 +9,7 @@ import sys
 import os
 import subprocess
 import json
+from security import safe_command
 
 # Add the project root to the Python path
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -71,7 +72,7 @@ cmd = [
 ]
 
 try:
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=project_root)
+    result = safe_command.run(subprocess.run, cmd, capture_output=True, text=True, cwd=project_root)
     response = result.stdout
     
     # Save the full output to a file

@@ -7,6 +7,7 @@ import json
 import subprocess
 import logging
 from typing import Dict, List, Any, Optional
+from security import safe_command
 
 logger = logging.getLogger(__name__)
 
@@ -55,8 +56,7 @@ class PlaywrightMCPTools:
             logger.info(f"Iniciando servidor Playwright MCP: {' '.join(cmd)}")
             
             # Inicia o processo em segundo plano
-            self.process = subprocess.Popen(
-                cmd,
+            self.process = safe_command.run(subprocess.Popen, cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True
