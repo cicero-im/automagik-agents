@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 
 from src.config import settings
+from security import safe_requests
 
 # Create app for the chat command
 chat_app = typer.Typer(no_args_is_help=True)
@@ -78,7 +79,7 @@ def get_available_agents() -> List[Dict[str, Any]]:
         
         # Make the API request
         try:
-            response = requests.get(endpoint, headers=headers, timeout=10)
+            response = safe_requests.get(endpoint, headers=headers, timeout=10)
             
             # Check if the request was successful
             if response.status_code == 200:
@@ -158,7 +159,7 @@ async def get_user_by_id(user_id: int) -> Dict[str, Any]:
             headers["x-api-key"] = settings.AM_API_KEY
         
         # Make the API request
-        response = requests.get(endpoint, headers=headers, timeout=10)
+        response = safe_requests.get(endpoint, headers=headers, timeout=10)
         
         # Check if the request was successful
         if response.status_code == 200:
@@ -636,7 +637,7 @@ def get_chats(agent_name: str = None) -> list:
                 console.print(f"Using API key: {masked_key}")
         
         # Make the API request
-        response = requests.get(endpoint, headers=headers, timeout=30)
+        response = safe_requests.get(endpoint, headers=headers, timeout=30)
         
         # Check response status
         if response.status_code == 200:
@@ -690,7 +691,7 @@ def get_chat(session_id: str) -> dict:
                 console.print(f"Using API key: {masked_key}")
         
         # Make the API request
-        response = requests.get(endpoint, headers=headers, timeout=30)
+        response = safe_requests.get(endpoint, headers=headers, timeout=30)
         
         # Check response status
         if response.status_code == 200:

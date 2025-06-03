@@ -17,6 +17,7 @@ import logging
 
 # Import settings right at the beginning to ensure it's defined before use
 from src.config import settings
+from security import safe_requests
 
 # Create app for the run command
 run_app = typer.Typer(no_args_is_help=True)
@@ -93,7 +94,7 @@ def get_available_agents() -> List[Dict[str, Any]]:
 
         # Make the API request
         try:
-            response = requests.get(endpoint, headers=headers, timeout=10)
+            response = safe_requests.get(endpoint, headers=headers, timeout=10)
 
             # Check if the request was successful
             if response.status_code == 200:
@@ -155,7 +156,7 @@ async def get_user_by_id(user_id: int) -> Dict[str, Any]:
             headers["x-api-key"] = settings.AM_API_KEY
 
         # Make the API request
-        response = requests.get(endpoint, headers=headers, timeout=10)
+        response = safe_requests.get(endpoint, headers=headers, timeout=10)
 
         # Check if the request was successful
         if response.status_code == 200:
@@ -228,7 +229,7 @@ async def run_agent(
             try:
                 # Make a call to get the session info first if it's an existing session
                 session_endpoint = get_api_endpoint(f"sessions/{session_name}")
-                session_response = requests.get(
+                session_response = safe_requests.get(
                     session_endpoint, 
                     headers={"x-api-key": settings.AM_API_KEY} if settings.AM_API_KEY else {},
                     timeout=10

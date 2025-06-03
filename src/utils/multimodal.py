@@ -13,6 +13,7 @@ from typing import Dict, Any, Optional, Tuple, List, Union
 import requests
 from pathlib import Path
 import io
+from security import safe_requests
 
 logger = logging.getLogger(__name__)
 
@@ -182,7 +183,7 @@ def get_binary_from_url(url: str) -> Tuple[bytes, str]:
         Tuple of (binary_data, mime_type)
     """
     try:
-        response = requests.get(url, timeout=30)
+        response = safe_requests.get(url, timeout=30)
         response.raise_for_status()
         content_type = response.headers.get('Content-Type', 'application/octet-stream').split(';')[0]
         return response.content, content_type
