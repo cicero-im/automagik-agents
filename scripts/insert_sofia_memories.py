@@ -243,7 +243,7 @@ def insert_memories_batch(memories: List[Dict[str, Any]]) -> List[Dict[str, Any]
         # Dump the first memory as a sample to debug JSON format
         logger.info(f"Sample memory (first item): {json.dumps(memories[0], indent=2)}")
         
-        response = requests.post(api_url, headers=headers, json=memories)
+        response = requests.post(api_url, headers=headers, json=memories, timeout=60)
         
         logger.info(f"Response status code: {response.status_code}")
         logger.info(f"Response headers: {response.headers}")
@@ -309,7 +309,7 @@ def insert_memories_individually(memories: List[Dict[str, Any]]) -> List[Dict[st
                 # Dump the first memory to debug JSON format
                 logger.info(f"First memory details: {json.dumps(memory, indent=2)}")
             
-            response = requests.post(api_url, headers=headers, json=memory)
+            response = requests.post(api_url, headers=headers, json=memory, timeout=60)
             
             logger.info(f"Response status code: {response.status_code}")
             

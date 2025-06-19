@@ -165,7 +165,7 @@ class OmieProvider:
             url = "https://app.omie.com.br/api/v1/geral/clientes/"
             headers = {"Content-Type": "application/json"}
             
-            response = requests.post(url, json=payload, headers=headers)
+            response = requests.post(url, json=payload, headers=headers, timeout=60)
             response.raise_for_status()
             api_response = response.json()
 
