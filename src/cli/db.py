@@ -147,7 +147,7 @@ def db_init(
         cursor = conn.cursor()
         
         # Check if database exists
-        cursor.execute(f"SELECT 1 FROM pg_database WHERE datname='{db_name}'")
+        cursor.execute("SELECT 1 FROM pg_database WHERE datname=?", (db_name, ))
         exists = cursor.fetchone()
         
         if not exists:
@@ -491,7 +491,7 @@ def db_clear(
                             typer.echo(f"    ✓ Table {table_name} cleared successfully")
                         except Exception as e2:
                             # If regular TRUNCATE fails too, try DELETE as a last resort
-                            typer.echo(f"    ⚠️ TRUNCATE failed, trying DELETE FROM...")
+                            typer.echo("    ⚠️ TRUNCATE failed, trying DELETE FROM...")
                             cursor.execute(f'DELETE FROM "{table_name}";')
                             typer.echo(f"    ✓ Table {table_name} cleared using DELETE (might be slower)")
                     else:
